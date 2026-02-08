@@ -1,26 +1,74 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
+@theme {
+  --font-sans: var(--font-cairo);
+  
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  
+  --color-border: var(--border);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  /* Dark Theme by default - Luxury Automotive */
+  --background: #050505; /* Deep Black */
+  --foreground: #e5e5e5; /* Soft White */
+  
+  /* Red Accents - Sporty & Urgent */
+  --primary: #c41e3a; /* Cardinal Red */
+  --primary-foreground: #ffffff;
+  
+  /* Metallic / Silver / Dark Gray */
+  --secondary: #1c1c1c; /* Dark Metal */
+  --secondary-foreground: #e5e5e5;
+  
+  --accent: #2a2a2a; /* Slightly lighter metal for hovers */
+  --accent-foreground: #ffffff;
+  
+  --muted: #171717; /* Very dark gray */
+  --muted-foreground: #a3a3a3; /* Neutral gray text */
+  
+  --card: #0f0f0f; /* Card background */
+  --card-foreground: #e5e5e5;
+  
+  --border: #262626; /* Subtle borders */
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
 }
